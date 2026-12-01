@@ -11,8 +11,17 @@ from fastapi.responses import RedirectResponse
 import os
 from pathlib import Path
 
-app = FastAPI(title="Mergington High School API",
-              description="API for viewing and signing up for extracurricular activities")
+app = FastAPI(title="Mergington High School API 2",
+              description="API for viewing and signing up for extracurricular activities 2")
+
+
+@app.middleware("http")
+async def disable_index_cache(request, call_next):
+    response = await call_next(request)
+    if request.url.path == "/static/index.html":
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
 
 # Mount the static files directory
 current_dir = Path(__file__).parent
